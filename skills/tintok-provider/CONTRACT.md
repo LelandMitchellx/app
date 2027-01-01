@@ -1,6 +1,6 @@
 # Tintok 规则源契约参考
 
-本文件汇总规则源 JS 脚本（`apps/tintok/market/*.js`）与宿主 `SourceEngine` / `SourceHub` / `CardDataMapper` 之间的权威数据契约，供编写与排查规则源时按需查阅。
+本文件汇总规则源 JS 脚本（`apps/market/*.js`）与宿主 `SourceEngine` / `SourceHub` / `CardDataMapper` 之间的权威数据契约，供编写与排查规则源时按需查阅。
 
 ## 1. 模块导出结构
 

@@ -1,9 +1,9 @@
 ---
 name: tintok-provider
-description: 通过 Tintok 内嵌 MCP 服务（fetch / verify / call / source / install / host）从零对接新网站、编写或调试修复规则源 JS 脚本（`apps/tintok/market/*.js`）。触发场景：对接新影视/漫画/音频/小说/磁力站点、排查现有规则源报错或无数据、验证规则源 4 阶段（Meta/List/Post/Play）与媒体直链可用性。
+description: 通过 Tintok 内嵌 MCP 服务（fetch / verify / sandbox / call / source / install / host / webview）从零对接新网站、编写或调试修复规则源 JS 脚本（`apps/market/*.js`）。触发场景：对接新影视/漫画/音频/小说/磁力站点、排查现有规则源报错或无数据、验证规则源 4 阶段（Meta/List/Post/Play）与媒体直链可用性。
 ---
 
-通过 Tintok App 内嵌的 `tintok` MCP（运行于用户真实网络、代理、ECH、QuickJS-ng 与 `BrowserSession` 过盾环境中），以闭环方式开发、验证并交付规则源 JS 脚本（`apps/tintok/market/*.js`）。
+通过 Tintok App 内嵌的 `tintok` MCP（运行于用户真实网络、代理、ECH、QuickJS-ng 与 `BrowserSession` 过盾环境中），以闭环方式开发、验证并交付规则源 JS 脚本（`apps/market/*.js`）。
 
 需要查看 `export default`、`ctx` 隔离上下文、JS 沙箱内置原语或 `FilterItem` / `CardData` / `PlayCard` / `SourceCall` 的完整字段契约时，按需读取同目录 [`CONTRACT.md`](CONTRACT.md)。
 
@@ -43,7 +43,10 @@ description: 通过 Tintok 内嵌 MCP 服务（fetch / verify / call / source / 
    - **防阻塞全量嗅探**：多集站点在 `entryPost` 中只返回分集骨架，并为每集挂上 `action: { sourceId, entry: 'entryPlay', params: {...} }`，由 `entryPlay` 按需解析单集直链。
    - **卡片唯一标识与标签跳转**：`id` 使用 `hash(\`${sourceId}:${itemId}\`)`；可点击探索标签/作者直接返回结构化对象 `{ name, params: { ... } }`，纯展示标签直接写字符串。
    - **统一网络请求与过盾**：所有 HTTP/过盾/浏览器抓取统一使用标准 `fetch(url, { cloudflare?: true, webview?: true, cookies?: true, cached?: true })`。
-3. 调用 `install(mode: "script", script: ..., activate: false)`（`mode` 默认 `"script"`，亦支持 `mode: "url"` 拉取远程脚本）热写入当前 App 沙箱；若需直接原位热更新真机上已有的规则源（免热刷新、不产生临时源），可传 `sourceId: "<id>"`。
+3. **先用 `sandbox` 零安装试跑，确认无误再 `install`**：
+   - 验证局部解析逻辑（如 `linkedom` 选择器、正则提取、加解密签名、`fetch(..., { cloudflare: true })`、`onEval` 或远程 CDN 模块导入）时，直接调用 `sandbox(code: "...")`（隐式运行于 `async (ctx) => { ... }`，支持 `await` / `return`，可选 `sourceId` / `host` / `params`）；
+   - 试跑完整 ES Module 草稿或其中单个导出函数时，调用 `sandbox(script: "...", entry: "entryList", raw: false, params: {...})`，无需 `install` 写入数据库、不污染用户规则源列表，执行后自动清空全局上下文并回传 `logs`；
+4. 沙盒验证通过后，调用 `install(mode: "script", script: ..., activate: false)`（`mode` 默认 `"script"`，亦支持 `mode: "url"` 拉取远程脚本）热写入当前 App 沙箱；若需直接原位热更新真机上已有的规则源（免热刷新、不产生临时源），可传 `sourceId: "<id>"`。一次推送多个脚本可用 `mode: "scripts", scripts: [{ script, sourceId?, originUrl? }, ...]`，顺序安装、单项失败不中断，返回 `data: { total, succeeded, failed }`。
 
 **完成标准**：`install` 返回 `ok: true`，响应中的 `exports` 完整识别且无语法/探测错误。
 
@@ -74,9 +77,9 @@ description: 通过 Tintok 内嵌 MCP 服务（fetch / verify / call / source / 
 
 ## 5. 交付与清理
 
-- **纳入项目仓库**：将验证通过的脚本保存为 `apps/tintok/market/<name>.js`（不带 `provider.` 前缀，尽量省略常规域名后缀，仅当后缀属于品牌语义词时保留，如 `agedm.js`、`anime.garden.js`、`asmr.one.js`），并确认与 App 沙箱内最新版本一致。
+- **纳入项目仓库**：将验证通过的脚本保存为 `apps/market/<name>.js`（不带 `provider.` 前缀，尽量省略常规域名后缀，仅当后缀属于品牌语义词时保留，如 `agedm.js`、`anime.garden.js`、`asmr.one.js`），并确认与 App 沙箱内最新版本一致。
 - **多域名检查**：若站点有备用镜像，可用 `host(sourceId, action: "probe")` 验证各域名连通性。
-- **清理临时源**：若调试过程中安装了临时实验源（如 `test.*`），调用 `source(action: "uninstall", sourceId: ...)` 卸载清理，保持用户源列表整洁。
+- **清理临时源**：若调试过程中安装了临时实验源（如 `test.*`），调用 `source(action: "uninstall", sourceId: ...)` 卸载清理；多个可用 `source(action: "uninstall", sourceIds: [...])` 批量卸载（返回 `data: { uninstalled, missing, failed }`），保持用户源列表整洁。
 - **切换激活源**：需要把当前激活源切到某个已安装源（不改脚本、不清缓存）时，调用 `source(action: "select", sourceId: ...)`。
 
 **完成标准**：目标规则源全链路可用、直链验活通过，且无残留临时测试源。
