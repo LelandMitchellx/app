@@ -77,7 +77,7 @@ AI 会自己帮你完成两件事：
    pi mcp list
    ```
    看到 `tintok` 显示已连接即可；如果 Pi 正开着，在 Pi 里输入 `/reload` 刷新。
-2. 技能文件夹下载或克隆自 `https://github.com/lelandmitchellx/tintok/tree/main/skills/tintok-provider`，放到电脑用户目录的 `~/.agents/skills/tintok-provider/`（Windows 是 `C:\Users\你的用户名\.agents\skills\tintok-provider\`），在 Pi 里输入 `/reload` 就会自动识别；也可以直接在对话框里输入 `/skill:tintok-provider` 强制启用。
+2. 技能文件夹下载或克隆自 `https://github.com/lelandmitchellx/market/tree/master/skills/tintok-provider`，放到电脑用户目录的 `~/.agents/skills/tintok-provider/`（Windows 是 `C:\Users\你的用户名\.agents\skills\tintok-provider\`），在 Pi 里输入 `/reload` 就会自动识别；也可以直接在对话框里输入 `/skill:tintok-provider` 强制启用。
 
 </details>
 
