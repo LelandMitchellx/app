@@ -65,7 +65,7 @@ export const entryPlay = async ({ origin, host, baseHost, hosts, sourceId, param
 
 ### 推荐远程依赖（动态 `await import`）
 
-沙箱支持动态导入外部纯 ESM 模块（如 `gcore.jsdelivr.net` / `cdn.jsdelivr.net/npm/<pkg>/+esm` / `esm.sh/<pkg>`），**严禁使用静态 `import`**（离线清单校验 `tool/market.manifest.mjs` 会拒绝静态外部依赖）：
+沙箱支持动态导入外部纯 ESM 模块（如 `gcore.jsdelivr.net` / `cdn.jsdelivr.net/npm/<pkg>/+esm` / `esm.sh/<pkg>`），**严禁使用静态 `import`**（离线清单校验 `tools/market.manifest.mjs` 会拒绝静态外部依赖）：
 
 | 依赖 | 导入方式 | 用途与约束 |
 | :--- | :--- | :--- |
