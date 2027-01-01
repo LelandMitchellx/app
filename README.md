@@ -12,6 +12,6 @@ Tintok 客户端使用的远程配置与公开技能仓库，由主仓库 CI 自
 
 - 配置：https://lelandmitchellx.github.io/app/configs.json
 - 更新：https://lelandmitchellx.github.io/app/update.json
-- 技能：https://lelandmitchellx.github.io/app/skills/tintok-provider/SKILL.md
+- 技能：https://github.com/lelandmitchellx/app/tree/master/skills/tintok-provider
 
 > 本仓库文件由主仓库同步生成，请勿直接手动修改。
