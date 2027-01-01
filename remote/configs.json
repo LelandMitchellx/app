@@ -1,0 +1,30 @@
+{
+  "doc_url": "https://sksk.app/",
+  "group_url": "https://t.me/AsukaChats",
+  "ads": {
+    "enabled": false,
+    "slots": {
+      "feed_inline": {
+        "enabled": false,
+        "interval": 10,
+        "items": []
+      },
+      "provider_top": {
+        "enabled": false,
+        "items": []
+      },
+      "settings_mid": {
+        "enabled": false,
+        "items": []
+      },
+      "player_action_icon": {
+        "enabled": false,
+        "items": []
+      },
+      "player_bottom_banner": {
+        "enabled": false,
+        "items": []
+      }
+    }
+  }
+}
