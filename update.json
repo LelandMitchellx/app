@@ -1,0 +1,39 @@
+{
+  "latestVersion": "2027.01.01+13",
+  "forceUpdate": true,
+  "updateUrl": "https://github.com/lelandmitchellx/sksk/releases/tag/v2027.01.01-20270102-e1383ef",
+  "releaseNotes": "## 🎉 Tintok 首个正式版本发布\n\n### ✨ 核心特性\n- **四端全平台支持**：正式提供 Android、Windows（安装版/便携版）、macOS (arm64) 与 iOS 侧载包\n- **可插拔 JS 规则源与双仓库市场**：内置官方扩展市场与社区扩展仓库，支持应用内调试与免登录一键投稿\n- **全形态媒体消费**：统一支持视频播放、后台音频与歌词、漫画阅读、小说阅读与直播流\n- **嗅探与磁力边下边播**：集成共享浏览器媒体嗅探、Cloudflare 过盾恢复与嵌入式 BitTorrent 边下边播\n- **体验与隐私升级**：支持自适应宽窄屏布局、自定义快捷键、封面防窥模糊与断点续传校验更新",
+  "publishTime": "2027-01-02T14:55:51Z",
+  "assets": {
+    "android": {
+      "url": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-android-arm64-v8a-2027.01.01.apk",
+      "fileName": "Tintok-android-arm64-v8a-2027.01.01.apk",
+      "size": 36303739,
+      "sha256": "a4f4ee3a3e93d6f8845277e262b8ead78f19c8665ae80709f4fee3404ae22553"
+    },
+    "windows": {
+      "url": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-windows-x64-2027.01.01-setup.exe",
+      "fileName": "Tintok-windows-x64-2027.01.01-setup.exe",
+      "size": 30228352,
+      "sha256": "7f98b094f773d0079d075414902beaadb85a6ebe73078faa1c8141b28730a993"
+    },
+    "macos": {
+      "url": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-macos-arm64-2027.01.01-unsigned.dmg",
+      "fileName": "Tintok-macos-arm64-2027.01.01-unsigned.dmg",
+      "size": 33676061,
+      "sha256": "c19c4493dbc5a1afb7cb346b92c3d2cb07305db096bf7bbb3fcc8150905faf21"
+    },
+    "ios": {
+      "url": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-ios-arm64-2027.01.01-unsigned.ipa",
+      "fileName": "Tintok-ios-arm64-2027.01.01-unsigned.ipa",
+      "size": 28076006,
+      "sha256": "f88ad8db12e49a9e4c12ac4b265a5f5a407c888605f8e01066f45b6c7ea4d244"
+    }
+  },
+  "platformUrls": {
+    "android": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-android-arm64-v8a-2027.01.01.apk",
+    "windows": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-windows-x64-2027.01.01-setup.exe",
+    "macos": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-macos-arm64-2027.01.01-unsigned.dmg",
+    "ios": "https://github.com/lelandmitchellx/sksk/releases/download/v2027.01.01-20270102-e1383ef/Tintok-ios-arm64-2027.01.01-unsigned.ipa"
+  }
+}
